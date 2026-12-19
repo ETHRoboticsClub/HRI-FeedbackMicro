@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "feedback")(type "KiCad")(uri "${KIPRJMOD}/feedback.kicad_sym")(options "")(descr "Project symbols"))
+)
