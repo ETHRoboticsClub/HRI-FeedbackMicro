@@ -22,7 +22,7 @@ bool begin() {
   pinMode(cfg::MOT_PWM, OUTPUT);
   stopHaptics();
 
-  Wire.begin();
+  Wire.begin(cfg::I2C_SDA, cfg::I2C_SCL);
   pcaOk = pca.begin();
   Wire.setClock(cfg::I2C_CLOCK_HZ);
   if (!pcaOk) return false;

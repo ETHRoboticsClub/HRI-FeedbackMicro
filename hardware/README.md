@@ -1,4 +1,7 @@
-# Actuator board – hardware
+# Actuator board – hardware (Seeed XIAO ESP32-C3)
+
+> **The schematic below still shows the Arduino UNO R4 Minima version** (that version lives on
+> `main`). The tables in this README are the XIAO ESP32-C3 wiring and match `src/config.h`.
 
 ![Schematic](schematics/feedback_system.svg)
 
@@ -9,22 +12,28 @@ Regenerate the SVG/PDF and run the electrical rules check with `make` in this fo
 ## Architecture
 
 The wiring needs only **male–male jumpers and a breadboard**, and **no external supply**: everything
-runs from the Arduino's 5V, which comes from USB (see [Power](#power)).
+runs from the XIAO's 5V pin, which is USB power (see [Power](#power)).
 
 - **Servos**: driven by the PCA9685 over I²C. Their 3-pin plugs go straight into the CH0 / CH1 triplets.
-- **ERMs and DC motor**: driven directly from Arduino PWM/digital pins. The ULN2803A and the
-  DFRobot DRI0044 motor driver sit on the breadboard, and jumpers go from the Arduino's female headers to the breadboard.
+- **ERMs and DC motor**: driven directly from XIAO PWM/digital pins. The ULN2803A and the
+  DFRobot DRI0044 motor driver sit on the breadboard.
 
-| Arduino pin | Goes to | Function |
-|---|---|---|
-| D3 | ULN2803A pin 1 (IN1) | ERM 1 intensity (PWM) |
-| D5 | ULN2803A pin 2 (IN2) | ERM 2 intensity (PWM) |
-| D6 | ULN2803A pin 3 (IN3) | ERM 3 intensity (PWM) |
-| D9 | ULN2803A pin 4 (IN4) | ERM 4 intensity (PWM) |
-| D10 | DRI0044 DIR1 | DC motor direction |
-| D11 | DRI0044 PWM1 | DC motor speed (PWM) |
-| SDA / SCL | PCA9685 SDA / SCL | servo commands (I²C) |
-| A0 | FSR + 10k to GND | force sensor |
+**The XIAO is a 3.3 V part and its pins are not 5 V tolerant.** Every module whose pins connect to it
+(PCA9685, DRI0044, FSR) gets its logic supply from **3V3**. Only loads (ERMs, servo power) use 5V.
+
+| XIAO pin | GPIO | Goes to | Function |
+|---|---|---|---|
+| D2 | 4 | ULN2803A pin 1 (IN1) | ERM 1 intensity (PWM) |
+| D3 | 5 | ULN2803A pin 2 (IN2) | ERM 2 intensity (PWM) |
+| D10 | 10 | ULN2803A pin 3 (IN3) | ERM 3 intensity (PWM) |
+| D7 | 20 | ULN2803A pin 4 (IN4) | ERM 4 intensity (PWM) |
+| D8 | 8 | DRI0044 DIR1 | DC motor direction |
+| D9 | 9 | DRI0044 PWM1 | DC motor speed (PWM) |
+| D4 (SDA) | 6 | PCA9685 SDA | servo commands (I²C) |
+| D5 (SCL) | 7 | PCA9685 SCL | servo commands (I²C) |
+| D1 (A1) | 3 | FSR + 10k to GND | force sensor |
+| D0 | 2 | HC-05 TXD (optional) | Bluetooth host link RX |
+| D6 | 21 | HC-05 RXD (optional) | Bluetooth host link TX |
 
 | PCA9685 channel | Goes to |
 |---|---|
@@ -32,51 +41,60 @@ runs from the Arduino's 5V, which comes from USB (see [Power](#power)).
 | CH1 | Servo 2 (plugged in directly) |
 | CH2–CH15 | free |
 
+### Why these pins
+- **D0 (GPIO2), D8 (GPIO8) and D9 (GPIO9) are strapping pins**: the chip reads them at reset to pick
+  its boot mode, and they must not be pulled low then. The ULN2803A inputs and the FSR divider pull to
+  GND, so they are kept off these pins. The DRI0044 inputs and a UART RX line leave them high, so they
+  are fine there. D9 is also the BOOT button: pressing it while running only stops the motor.
+- **The FSR is on A1**, which is on ADC1. A3 (D3) is on ADC2, which is unreliable on the ESP32-C3, so it drives an ERM instead.
+- **D6 (TX) prints the ROM boot log at reset**, so it is kept for the optional Bluetooth module, not an ERM.
+- USB serial is the chip's native USB, so D6/D7 are not needed for the host link over USB.
+
 ## Wiring list
 
-Every connection on the schematic, one wire per row. All GND symbols are the same common ground.
+All GND connections are the same common ground.
 
-### Arduino UNO R4 Minima
+### Seeed XIAO ESP32-C3
 | Pin | To |
 |---|---|
-| 5V | PCA9685 VCC, DRI0044 VCC, FSR pin 1 |
+| 5V | breadboard 5V rail: PCA9685 V+, ULN2803A COM, ERM + leads |
+| 3V3 | breadboard 3V3 rail: PCA9685 VCC, DRI0044 VCC, FSR pin 1 |
 | GND | common GND (breadboard GND rail) |
-| SDA / SCL | PCA9685 SDA / SCL |
-| D3, D5, D6, D9 | ULN2803A pins 1, 2, 3, 4 |
-| D10, D11 | DRI0044 DIR1, PWM1 |
-| A0 | FSR pin 2 + 10k resistor to GND |
+| D4 / D5 | PCA9685 SDA / SCL |
+| D2, D3, D10, D7 | ULN2803A pins 1, 2, 3, 4 |
+| D8, D9 | DRI0044 DIR1, PWM1 |
+| D1 | FSR pin 2 + 10k resistor to GND |
+| D0, D6 | HC-05 TXD, RXD (only if the Bluetooth host link is used) |
 
 ### PCA9685 breakout
-The schematic draws the board as you see it: the control header (GND, OE, SCL, SDA, VCC, V+)
-and 16 output triplets **PWM / V+ / GND** (yellow / red / black). On the board, every red V+ pin
-is the V+ rail and every black pin is GND. The schematic shows this with a `+5V` label or a
-GND symbol on each red or black pin that is in use.
+The board has a control header (GND, OE, SCL, SDA, VCC, V+) and 16 output triplets
+**PWM / V+ / GND** (yellow / red / black). Every red V+ pin is the V+ rail, every black pin is GND.
 
 | Pin | To |
 |---|---|
 | GND | common GND |
 | OE | not connected (pulled low on the board → outputs enabled) |
-| SCL / SDA | Arduino SCL / SDA |
-| VCC | Arduino 5V (logic) |
-| V+ screw terminal | Arduino 5V (servo power; see [Power](#power)) |
+| SCL / SDA | XIAO D5 / D4 |
+| VCC | **3V3** (logic; its I²C pull-ups go to VCC, so 5V here would put 5V on the XIAO pins) |
+| V+ screw terminal | **5V** rail (servo power) |
 | CH0 triplet | Servo 1 plug (yellow, red, black) |
 | CH1 triplet | Servo 2 plug |
 
-If the header pins point down, the board can sit in the breadboard by that header.
+With VCC at 3.3 V the servo signal is 3.3 V, which hobby servos accept.
 **Never push the triplet pins into a breadboard**: the breadboard joins holes in groups of five,
 which shorts PWM, V+ and GND together.
 
 ### ULN2803A (DIP-18, on the breadboard)
 | Pin | To |
 |---|---|
-| 1–4 (IN1–IN4) | Arduino D3, D5, D6, D9 |
+| 1–4 (IN1–IN4) | XIAO D2, D3, D10, D7 |
 | 5–8 (IN5–IN8) | GND (unused inputs) |
 | 9 (GND) | GND |
 | 10 (COM) | 5V rail (needed for the flyback diodes) |
 | 18, 17, 16, 15 (OUT1–OUT4) | ERM 1–4 negative lead |
 | 11–14 (OUT8–OUT5) | not connected |
 
-ERM 1–4 positive leads → 5V rail.
+ERM 1–4 positive leads → 5V rail. A 3.3 V input drives the ULN2803A fully (its inputs have 2.7k series resistors).
 
 ### DFRobot Fermion TB6612FNG 2x1.2A motor driver (DRI0044, on the breadboard)
 [Wiki](https://wiki.dfrobot.com/2x1.2A_DC_Motor_Driver__TB6612FNG__SKU__DRI0044). The board has two
@@ -84,12 +102,12 @@ ERM 1–4 positive leads → 5V rail.
 
 | Header | Pin | To |
 |---|---|---|
-| J2 (control) | 1 DIR1 | Arduino D10 |
-| | 2 PWM1 | Arduino D11 |
+| J2 (control) | 1 DIR1 | XIAO D8 |
+| | 2 PWM1 | XIAO D9 |
 | | 3 PWM2 | GND (motor B unused) |
 | | 4 DIR2 | GND (feeds a CMOS inverter, so it must not float) |
 | | 5 GND | GND |
-| | 6 VCC | Arduino 5V |
+| | 6 VCC | **3V3** (logic; TB6612 runs from 2.7–5.5 V) |
 | J1 (motor) | 1 M1+ | DC motor |
 | | 2 M1− | DC motor |
 | | 3 M2+, 4 M2− | not connected |
@@ -103,49 +121,47 @@ How the board differs from a bare TB6612 (from DFRobot's schematic V1.0):
 - **It already has 22 µF + 100 nF on VM** and 100 nF on VCC, plus a power LED. MGND is joined to GND on the board.
 - If "forward" spins the wrong way, swap the M1+ / M1− wires, or flip the sign in `setMotor()`.
 
+### Optional: Bluetooth host link (HC-05 / HC-06)
+Set `HOST_OVER_BLUETOOTH = true` in `src/config.h`. Module VCC → 5V (the breakout has its own
+regulator), GND → GND, TXD → D0, RXD → D6. The module's serial pins are 3.3 V, so no divider is needed.
+(The ESP32-C3 also has Bluetooth LE built in; the firmware does not use it yet.)
+
 ### Power
-**Everything runs from the Arduino 5V pin, i.e. from USB-C.** There is no external supply.
+**Everything runs from USB-C.** The XIAO's **5V** pin is the USB 5 V; its **3V3** pin comes from the
+on-board regulator. There is no external supply.
 
-How to wire it:
-1. Run a jumper from the **Arduino 5V** to a **breadboard + rail**, and from the **Arduino GND** to a **breadboard − rail**.
-2. From the + rail, run jumpers to:
-   - PCA9685 **VCC** (header pin), and
-   - the PCA9685 **V+ screw terminal** (screw a male jumper end into it).
-   This is the jumper drawn between VCC and V+ on the schematic.
-3. Run ULN2803A **pin 10 (COM)** and the four **ERM + leads** to the + rail.
-4. **Never connect anything to VIN.**
+1. Jumper **XIAO 5V** → breadboard 5V rail, **XIAO 3V3** → a separate 3V3 rail, **XIAO GND** → GND rail.
+   Keep the two supply rails apart and label them: mixing them up puts 5V on the XIAO's pins.
+2. From the 5V rail: the PCA9685 **V+ screw terminal**, ULN2803A **pin 10 (COM)**, the four **ERM + leads**.
+3. From the 3V3 rail: PCA9685 **VCC**, DRI0044 **VCC**, FSR pin 1.
 
-**Current budget.** A laptop USB port gives about 0.5–0.9 A in total, and the whole system has to fit in that:
+**Current budget.** A laptop USB port gives about 0.5–0.9 A in total:
 
 | Load | Typical current |
 |---|---|
-| Arduino + PCA9685 logic + FSR | ~50–80 mA |
+| XIAO (USB on, no Wi-Fi/BLE) + PCA9685 logic + FSR | ~30–60 mA |
 | 4 ERMs (50 % cap) | ~150–250 mA |
 | Micro servo, moving | ~150–300 mA each (~0.7 A if blocked) |
 
-To stay inside it, the firmware:
-- caps the ERM duty at **50 %**, and
-- starts the two servos **600 ms apart**.
-
+To stay inside it, the firmware caps the ERM duty at **50 %** and starts the two servos **600 ms apart**.
 Keep the servo horns free to move, and test the servos and the ERMs separately before running both together.
-A phone charger or power bank on the USB-C port usually gives more current than a laptop port.
 
-**Signs of overload:** the Arduino resets, the serial port disconnects, or the servos twitch.
-If you see these, unplug and reduce the load.
+**Signs of overload:** the XIAO resets, the serial port disconnects, or the servos twitch.
 
 **Later, for a sturdier build:** add a separate 5 V ≥ 3 A supply on the PCA9685 V+ terminal plus a
-1000 µF capacitor, and remove the VCC↔V+ jumper. Then the ERM cap can go back to 70 %.
+1000 µF capacitor (common GND). Then the ERM cap can go back to 70 %.
 
 **DC motor (not used for now):** VM needs its own supply (J2, 2.5–12 V). Never connect VM to the
-Arduino 5V, since a motor's start-up current would reset the board.
+XIAO 5V, since a motor's start-up current would reset the board.
 
 ## Notes
 
-- **All grounds must be common**: Arduino, PCA9685, ULN2803A, DRI0044, and the motor supply if used.
-- Powering the servos from the Arduino 5V is only acceptable for **micro servos with no load**. Larger servos need their own supply.
+- **All grounds must be common**: XIAO, PCA9685, ULN2803A, DRI0044, and the motor supply if used.
+- Powering the servos from USB 5V is only acceptable for **micro servos with no load**. Larger servos need their own supply.
 - PCA9685 breakout: the SDA/SCL pull-ups, the OE pull-down and the address jumpers (all open → **0x40**)
   are on the board, so none of them need wiring.
-- The ERMs and the motor use the Arduino's own PWM (around 490 Hz), so the DC motor doesn't hum the way
-  it would at the PCA9685's 50 Hz servo frequency.
-- The ERMs are ~3 V parts. The ULN2803A drops ~1 V, so from 5 V they see ~4 V; the firmware caps duty at 50 % for USB power (70 % is fine with a separate supply).
-- The DRI0044 handles 1.2 A continuous per channel (2 A continuous pulse, 3.2 A single pulse). Check this against the DC motor's stall current.
+- The ERMs and the motor use the ESP32's LEDC PWM (`analogWrite`, about 1 kHz).
+- The ERMs are ~3 V parts. The ULN2803A drops ~1 V, so from 5 V they see ~4 V; the firmware caps duty at 50 % for USB power.
+- The FSR is fed from 3V3. The ESP32-C3 ADC reads up to about 2.5 V at full attenuation, so hard presses
+  saturate; use a smaller pull-down (e.g. 4.7k) if more range is needed at the top.
+- **Flashing:** if `make upload` cannot find the board, hold **BOOT**, plug in USB-C (or press RESET), release BOOT, and upload again.

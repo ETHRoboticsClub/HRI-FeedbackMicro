@@ -71,7 +71,7 @@ bool FrameReader::rescan(Frame& out) {
 bool FrameReader::decode(Frame& out) {
   out.seq = body_[1];
   const uint8_t* p = body_ + 2;
-  memcpy(out.pressure, p, sizeof(out.pressure));  // the RA4M1 is little-endian, like the host
+  memcpy(out.pressure, p, sizeof(out.pressure));  // the ESP32-C3 is little-endian, like the host
   memcpy(out.wristDeg, p + sizeof(out.pressure), sizeof(out.wristDeg));
 
   if (haveSeq_) stats_.lost += (uint8_t)(out.seq - lastSeq_ - 1);

@@ -1,4 +1,4 @@
-// HRI Feedback Micro - actuator board firmware (Arduino UNO R4 Minima)
+// HRI Feedback Micro - actuator board firmware (Seeed XIAO ESP32-C3)
 //
 // A host simulation streams frames over USB or Bluetooth (~200 Hz): fingertip pressure -> ERM
 // vibration, wrist angle -> servo position.
@@ -41,7 +41,8 @@ void printStats() {
 
 void setup() {
   Serial.begin(115200);
-  if (cfg::HOST_OVER_BLUETOOTH) Serial1.begin(cfg::BT_BAUD);
+  Serial.setTxTimeoutMs(0);  // never block on USB writes when no host is reading
+  if (cfg::HOST_OVER_BLUETOOTH) Serial1.begin(cfg::BT_BAUD, SERIAL_8N1, cfg::BT_RX_PIN, cfg::BT_TX_PIN);
   actuators::begin();
 }
 
