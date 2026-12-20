@@ -4,18 +4,16 @@
 //
 // Avoided on purpose: GPIO2 (D0), GPIO8 (D8), GPIO9 (D9) are strapping pins and must not be
 // pulled low at reset, and the ULN2803A inputs and the FSR divider pull to GND. They only get
-// loads that leave them high (motor driver inputs, UART RX).
+// loads that leave them high (motor driver inputs). D0 and D6 are free.
 #pragma once
 #include <Arduino.h>
 
 namespace cfg {
 
-// ---- host link: frames arrive over USB (native USB-CDC), or a Bluetooth serial module
-// (HC-05 / HC-06, 3.3 V logic) on Serial1. Stats always go out over USB.
-constexpr bool     HOST_OVER_BLUETOOTH = false;
-constexpr uint32_t BT_BAUD          = 115200;  // module must be set to the same rate (AT command)
-constexpr int8_t   BT_RX_PIN        = 2;       // D0 <- module TXD (idles high: safe on a strapping pin)
-constexpr int8_t   BT_TX_PIN        = 21;      // D6 -> module RXD (also prints the boot log)
+// ---- host link: frames arrive over USB serial AND over Bluetooth LE; both are always on,
+// use whichever the host has. BLE: Nordic UART Service, see src/main.cpp.
+constexpr char     BLE_NAME[]       = "HRI-Feedback";  // what the host scans for
+constexpr size_t   BLE_RX_BUFFER    = 1024;            // bytes, ~34 frames
 constexpr uint32_t FRAME_TIMEOUT_MS = 250;     // no valid frame for this long -> ERMs off, servos hold
 
 // ---- debug stats over USB, once per second (does nothing if USB is not connected)

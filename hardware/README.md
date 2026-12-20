@@ -32,8 +32,7 @@ runs from the XIAO's 5V pin, which is USB power (see [Power](#power)).
 | D4 (SDA) | 6 | PCA9685 SDA | servo commands (I²C) |
 | D5 (SCL) | 7 | PCA9685 SCL | servo commands (I²C) |
 | D1 (A1) | 3 | FSR + 10k to GND | force sensor |
-| D0 | 2 | HC-05 TXD (optional) | Bluetooth host link RX |
-| D6 | 21 | HC-05 RXD (optional) | Bluetooth host link TX |
+| D0, D6 | 2, 21 | free | (D0 is a strapping pin, D6 prints the boot log) |
 
 | PCA9685 channel | Goes to |
 |---|---|
@@ -47,8 +46,8 @@ runs from the XIAO's 5V pin, which is USB power (see [Power](#power)).
   GND, so they are kept off these pins. The DRI0044 inputs and a UART RX line leave them high, so they
   are fine there. D9 is also the BOOT button: pressing it while running only stops the motor.
 - **The FSR is on A1**, which is on ADC1. A3 (D3) is on ADC2, which is unreliable on the ESP32-C3, so it drives an ERM instead.
-- **D6 (TX) prints the ROM boot log at reset**, so it is kept for the optional Bluetooth module, not an ERM.
-- USB serial is the chip's native USB, so D6/D7 are not needed for the host link over USB.
+- **D6 (TX) prints the ROM boot log at reset**, so it does not drive an ERM.
+- The host link is native USB or the chip's built-in Bluetooth LE, so no UART pins are needed.
 
 ## Wiring list
 
@@ -64,7 +63,6 @@ All GND connections are the same common ground.
 | D2, D3, D10, D7 | ULN2803A pins 1, 2, 3, 4 |
 | D8, D9 | DRI0044 DIR1, PWM1 |
 | D1 | FSR pin 2 + 10k resistor to GND |
-| D0, D6 | HC-05 TXD, RXD (only if the Bluetooth host link is used) |
 
 ### PCA9685 breakout
 The board has a control header (GND, OE, SCL, SDA, VCC, V+) and 16 output triplets
@@ -121,10 +119,19 @@ How the board differs from a bare TB6612 (from DFRobot's schematic V1.0):
 - **It already has 22 µF + 100 nF on VM** and 100 nF on VCC, plus a power LED. MGND is joined to GND on the board.
 - If "forward" spins the wrong way, swap the M1+ / M1− wires, or flip the sign in `setMotor()`.
 
-### Optional: Bluetooth host link (HC-05 / HC-06)
-Set `HOST_OVER_BLUETOOTH = true` in `src/config.h`. Module VCC → 5V (the breakout has its own
-regulator), GND → GND, TXD → D0, RXD → D6. The module's serial pins are 3.3 V, so no divider is needed.
-(The ESP32-C3 also has Bluetooth LE built in; the firmware does not use it yet.)
+## Host link: USB or Bluetooth LE
+
+The firmware listens on both at once; the host uses whichever it likes. The frames are identical
+(30 bytes, see `src/frame_reader.h`).
+
+- **USB**: the XIAO's USB-C serial port, any baud rate. The once-per-second stats line goes out on
+  the same port, so a USB host has to skip those text lines.
+- **Bluetooth LE**: built into the ESP32-C3, no extra hardware. The board advertises as
+  **`HRI-Feedback`** with the Nordic UART Service; the host writes frame bytes to the RX
+  characteristic `6E400002-B5A3-F393-E0A9-E50E24DCCA9E` (write without response). Frames may be split
+  across writes or packed several per write. Test it with `python3 tools/ble_send.py` (`pip install bleak`).
+  With BLE the USB port is free, so `make monitor` shows the stats while the simulation runs.
+  Range is a few metres, and the antenna connector must have the supplied antenna attached.
 
 ### Power
 **Everything runs from USB-C.** The XIAO's **5V** pin is the USB 5 V; its **3V3** pin comes from the
