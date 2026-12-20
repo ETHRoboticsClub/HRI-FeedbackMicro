@@ -5,7 +5,7 @@
 	(uuid "d9fe531e-7474-4b09-9be2-53d54264bc29")
 	(paper "A4")
 	(title_block
-		(title "Feedback PCB v1 - ERM drivers")
+		(title "Feedback PCB v1 (LiPo, nRF54L15) - ERM drivers")
 		(date "2026-11-26")
 		(rev "v1")
 		(company "ETH Robotics Club, Sensory Feedback Team")

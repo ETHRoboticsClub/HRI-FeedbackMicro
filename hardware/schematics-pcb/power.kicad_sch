@@ -5,7 +5,7 @@
 	(uuid "1d63d8c8-e362-4871-a457-2c756b9c1130")
 	(paper "A3")
 	(title_block
-		(title "Feedback PCB v1 - Power")
+		(title "Feedback PCB v1 (LiPo, nRF54L15) - Power")
 		(date "2026-11-26")
 		(rev "v1")
 		(company "ETH Robotics Club, Sensory Feedback Team")

@@ -5,7 +5,7 @@
 	(uuid "a16930df-30b9-4b9b-af1f-a60e441db16f")
 	(paper "A4")
 	(title_block
-		(title "Feedback PCB v1 (USB-powered) - Top level")
+		(title "Feedback PCB v1 (LiPo, nRF54L15) - Top level")
 		(date "2026-11-26")
 		(rev "v1")
 		(company "ETH Robotics Club, Sensory Feedback Team")
@@ -194,6 +194,127 @@
 				)
 			)
 		)
+	)
+	(text "Overview"
+		(exclude_from_sim no)
+		(at 104.14 104.14 0)
+		(effects
+			(font
+				(size 2.0 2.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "43768a1b-1c3f-4b18-b056-32153a17c67e")
+	)
+	(text "USB-C -> fuse/TVS/ESD -> VUSB -> BQ24074 charger (power path) -> VSYS -> slide switch -> AP2112K -> +3V3"
+		(exclude_from_sim no)
+		(at 104.14 110.49 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "6d8d008e-b274-4e41-85ba-3e5495a62513")
+	)
+	(text "VBAT (1S LiPo) -> P-FET switch (SERVO_EN) -> TPS61022 boost -> +5V (servos only)"
+		(exclude_from_sim no)
+		(at 104.14 114.81 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "35f43ff5-2584-428f-82ed-923e29e9ecf2")
+	)
+	(text "VUSB + USB_DP/DM -> CP2102N (MCU sheet) -> UART -> nRF54L15.  BLE: Nordic UART Service."
+		(exclude_from_sim no)
+		(at 104.14 119.13 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "300528a6-1eaf-4331-acca-8d5d191937d8")
+	)
+	(text "Sheets connect through global labels (same name = same net), not sheet pins:"
+		(exclude_from_sim no)
+		(at 104.14 127.77 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left bottom)
+		)
+		(uuid "85aa3902-f932-4804-b7e6-b1e9cd407a42")
+	)
+	(text "Power -> all:     VSYS, VBAT, VUSB, +3V3, +5V, GND"
+		(exclude_from_sim no)
+		(at 104.14 132.09 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b6d738f-7dfe-4c83-86aa-22f390b2ae44")
+	)
+	(text "Power <-> MCU:    USB_DP, USB_DM, PGOOD_N, CHG_N, VBAT_SENSE, SERVO_EN"
+		(exclude_from_sim no)
+		(at 104.14 136.41 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "03c8dad5-f276-42df-bc8a-dcee7c33bd74")
+	)
+	(text "MCU -> ERM:       ERM1_PWM .. ERM4_PWM   (ERM+ on VSYS)"
+		(exclude_from_sim no)
+		(at 104.14 140.73 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "e8d0285c-12df-4001-9454-7f74cafee887")
+	)
+	(text "MCU -> Servos:    SERVO1_PWM, SERVO2_PWM   (servo + on +5V)"
+		(exclude_from_sim no)
+		(at 104.14 145.05 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "64e3c1a7-35be-412d-9a09-eb726d2473fc")
+	)
+	(text "dc_motor.kicad_sch is not linked (DC motor dropped; P1.02/P1.03 on the expansion header for later)."
+		(exclude_from_sim no)
+		(at 104.14 153.69 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "50ecaf09-320e-45a2-a4e2-06ddfcfb06f4")
+	)
+	(text "Pin map, power budget and open VERIFY items: README.md in this folder."
+		(exclude_from_sim no)
+		(at 104.14 158.01 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left bottom)
+		)
+		(uuid "f37a7117-5673-4ea1-98e2-c1cd9461a9da")
 	)
 	(sheet_instances
 		(path "/"
