@@ -2,7 +2,7 @@
 	(version 20260306)
 	(generator "eeschema")
 	(generator_version "10.0")
-	(uuid "25f17b7d-46f7-4d35-b2eb-55208ad7d804")
+	(uuid "a16930df-30b9-4b9b-af1f-a60e441db16f")
 	(paper "A4")
 	(title_block
 		(title "Feedback PCB v1 (USB-powered) - Top level")
@@ -53,52 +53,6 @@
 			(project "feedback_pcb"
 				(path "/a16930df-30b9-4b9b-af1f-a60e441db16f"
 					(page "7")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 100.33 100.33)
-		(size 50.8 30.48)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "2beea8e4-a872-43e9-ab3f-6ebd14760827")
-		(property "Sheetname" "Squeeze motor"
-			(at 100.33 99.6188 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "dc_motor.kicad_sch"
-			(at 100.33 131.3946 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "feedback_pcb"
-				(path "/a16930df-30b9-4b9b-af1f-a60e441db16f"
-					(page "9")
 				)
 			)
 		)

@@ -661,28 +661,8 @@
     "top_level_sheets": [
       {
         "filename": "feedback_pcb.kicad_sch",
-        "name": "power",
+        "name": "feedback_pcb",
         "uuid": "a16930df-30b9-4b9b-af1f-a60e441db16f"
-      },
-      {
-        "filename": "mcu.kicad_sch",
-        "name": "MCU",
-        "uuid": "e06d7e4d-d2c7-4771-93b9-1a5d94d0db64"
-      },
-      {
-        "filename": "servos.kicad_sch",
-        "name": "Servos",
-        "uuid": "d08ecb92-3fef-46d2-aa5e-f2eafe460516"
-      },
-      {
-        "filename": "erm.kicad_sch",
-        "name": "ERM",
-        "uuid": "0c7e5a12-0ebd-44a0-8e4a-b7c2c01ff510"
-      },
-      {
-        "filename": "dc_motor.kicad_sch",
-        "name": "DC Motor",
-        "uuid": "2beea8e4-a872-43e9-ab3f-6ebd14760827"
       }
     ],
     "used_designators": "C1-22,D1-17,F1,J1-15,Q1-10,R1-5,R7-25,R28-29,S1-3,SW1-2,TP1-5,U1-4",
@@ -691,39 +671,19 @@
   "sheets": [
     [
       "a16930df-30b9-4b9b-af1f-a60e441db16f",
-      "power"
-    ],
-    [
-      "2beea8e4-a872-43e9-ab3f-6ebd14760827",
-      "DC Motor"
-    ],
-    [
-      "d08ecb92-3fef-46d2-aa5e-f2eafe460516",
-      "Servos"
-    ],
-    [
-      "e06d7e4d-d2c7-4771-93b9-1a5d94d0db64",
-      "MCU"
-    ],
-    [
-      "0c7e5a12-0ebd-44a0-8e4a-b7c2c01ff510",
-      "ERM"
+      ""
     ],
     [
       "3ba8fb41-0819-4016-9138-16e95d61a4fe",
       "Power"
     ],
     [
-      "0c7e5a12-0ebd-44a0-8e4a-b7c2c01ff510",
-      "ERM drivers"
-    ],
-    [
       "e06d7e4d-d2c7-4771-93b9-1a5d94d0db64",
       "MCU"
     ],
     [
-      "2beea8e4-a872-43e9-ab3f-6ebd14760827",
-      "Squeeze motor"
+      "0c7e5a12-0ebd-44a0-8e4a-b7c2c01ff510",
+      "ERM drivers"
     ],
     [
       "d08ecb92-3fef-46d2-aa5e-f2eafe460516",
