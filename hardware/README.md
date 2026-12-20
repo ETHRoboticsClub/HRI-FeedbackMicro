@@ -25,8 +25,8 @@ runs from the XIAO's 5V pin, which is USB power (see [Power](#power)).
 |---|---|---|---|
 | D2 | 4 | ULN2803A pin 1 (IN1) | ERM 1 intensity (PWM) |
 | D3 | 5 | ULN2803A pin 2 (IN2) | ERM 2 intensity (PWM) |
-| D10 | 10 | ULN2803A pin 3 (IN3) | ERM 3 intensity (PWM) |
-| D7 | 20 | ULN2803A pin 4 (IN4) | ERM 4 intensity (PWM) |
+| D7 | 20 | ULN2803A pin 3 (IN3) | ERM 3 intensity (PWM) |
+| D10 | 10 | ULN2803A pin 4 (IN4) | ERM 4 intensity (PWM) |
 | D8 | 8 | DRI0044 DIR1 | DC motor direction |
 | D9 | 9 | DRI0044 PWM1 | DC motor speed (PWM) |
 | D4 (SDA) | 6 | PCA9685 SDA | servo commands (I²C) |
@@ -60,7 +60,7 @@ All GND connections are the same common ground.
 | 3V3 | breadboard 3V3 rail: PCA9685 VCC, DRI0044 VCC, FSR pin 1 |
 | GND | common GND (breadboard GND rail) |
 | D4 / D5 | PCA9685 SDA / SCL |
-| D2, D3, D10, D7 | ULN2803A pins 1, 2, 3, 4 |
+| D2, D3, D7, D10 | ULN2803A pins 1, 2, 3, 4 |
 | D8, D9 | DRI0044 DIR1, PWM1 |
 | D1 | FSR pin 2 + 10k resistor to GND |
 
@@ -85,7 +85,7 @@ which shorts PWM, V+ and GND together.
 ### ULN2803A (DIP-18, on the breadboard)
 | Pin | To |
 |---|---|
-| 1–4 (IN1–IN4) | XIAO D2, D3, D10, D7 |
+| 1–4 (IN1–IN4) | XIAO D2, D3, D7, D10 |
 | 5–8 (IN5–IN8) | GND (unused inputs) |
 | 9 (GND) | GND |
 | 10 (COM) | 5V rail (needed for the flyback diodes) |

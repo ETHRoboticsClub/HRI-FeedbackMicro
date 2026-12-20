@@ -36,7 +36,7 @@ constexpr uint16_t SERVO_STAGGER_MS = 600;         // pause between servo starts
 
 // ---- ERMs: PWM (LEDC, analogWrite) -> ULN2803A IN1..IN4. 3.3 V drive is enough for the ULN.
 constexpr uint8_t NUM_ERMS          = 4;
-constexpr uint8_t ERM_PIN[NUM_ERMS] = {4, 5, 10, 20};  // D2, D3, D10, D7
+constexpr uint8_t ERM_PIN[NUM_ERMS] = {4, 5, 20, 10};  // D2, D3, D7, D10
 constexpr float   ERM_MAX_DUTY      = 0.50f;  // USB power; 0.70 with a separate 5 V supply
 
 // ---- DC motor: DFRobot DRI0044 (TB6612FNG), motor 1 (not driven by the frames yet)
