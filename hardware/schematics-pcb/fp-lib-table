@@ -3,4 +3,5 @@
 	(lib (name "bri_feedback") (type "KiCad") (uri "${KIPRJMOD}/lib/bri_feedback.pretty") (options "") (descr "Project footprints"))
 	(lib (name "feedback") (type "KiCad") (uri "${KIPRJMOD}/lib/bri_feedback.pretty") (options "") (descr "Alias used by the USB-C symbol"))
 	(lib (name "nrf54l15") (type "KiCad") (uri "${KIPRJMOD}/lib/nrf54l15.pretty") (options "") (descr "nRF54L15-QFAA (LCSC C42458750)"))
+	(lib (name "bmd340") (type "KiCad") (uri "${KIPRJMOD}/lib/bmd340.pretty") (options "") (descr "u-blox BMD-340 + antenna keep-out"))
 )

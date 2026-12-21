@@ -2,4 +2,5 @@
 	(version 7)
 	(lib (name "bri_feedback") (type "KiCad") (uri "${KIPRJMOD}/lib/bri_feedback.kicad_sym") (options "") (descr "Project symbols"))
 	(lib (name "nrf54l15") (type "KiCad") (uri "${KIPRJMOD}/lib/nrf54l15.kicad_sym") (options "") (descr "nRF54L15-QFAA (LCSC C42458750)"))
+	(lib (name "bmd340") (type "KiCad") (uri "${KIPRJMOD}/lib/bmd340.kicad_sym") (options "") (descr "u-blox BMD-340 (Ultra Librarian)"))
 )

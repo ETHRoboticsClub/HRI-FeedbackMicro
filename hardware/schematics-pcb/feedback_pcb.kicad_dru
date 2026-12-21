@@ -1,0 +1,12 @@
+(version 1)
+# --- layout scripts: begin ---
+(rule "RF feed: top layer only, no vias"
+	(condition "A.hasNetclass('RF')")
+	(constraint via_count (max 0)))
+(rule "IC and connector pads: solid connection to the GND pours"
+	(condition "A.Type == 'Pad' && (A.memberOfFootprint('U*') || A.memberOfFootprint('J*'))")
+	(constraint zone_connection solid))
+(rule "J1: vendor footprint has its holes close to its own pads"
+	(condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')")
+	(constraint hole_clearance (min 0.15mm)))
+# --- layout scripts: end ---
